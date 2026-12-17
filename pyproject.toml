@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csvscar"
+version = "0.1.0"
+description = "Find and repair the damage spreadsheet round-trips leave in CSV files: E-notation IDs, lost leading zeros, codes turned into dates, mojibake."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Hassaan" }]
+keywords = ["csv", "excel", "data-quality", "data-cleaning", "etl", "mojibake", "urdu"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+csvscar = "csvscar.cli:main"
+
+[project.urls]
+Repository = "https://github.com/hassaanop-commits/csvscar"
+
+[tool.setuptools]
+packages = ["csvscar"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
